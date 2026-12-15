@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="RAX ELECTRONICS Kenya - phone spare parts, accessories and mobile phone repair services.">
+  <meta name="theme-color" content="#07111f">
+  <title>RAX ELECTRONICS | Phone Parts & Repairs Kenya</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="header">
+  <a href="#home" class="logo">RAX<span> ELECTRONICS</span></a>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#categories">Spare Parts</a>
+    <a href="#repairs">Repairs</a>
+    <a href="#products">Shop</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button class="cart-button" onclick="toggleCart()">
+    🛒 Cart <span id="cart-count">0</span>
+  </button>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-content">
+    <p class="eyebrow">PHONE SPARE PARTS • ACCESSORIES • REPAIRS</p>
+    <h1>Powering Your<br><span>Phone Repairs.</span></h1>
+    <p>Find mobile phone replacement parts, repair tools and accessories. Shop with RAX ELECTRONICS in Kenya.</p>
+    <a href="#categories" class="primary-button">Explore Spare Parts →</a>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-circle">⚡</div>
+    <div class="hero-caption">PARTS • REPAIRS • SERVICE</div>
+  </div>
+</section>
+
+<section class="benefits">
+  <div>🔧 <strong>Repair Solutions</strong><small>Parts and phone repair services</small></div>
+  <div>📦 <strong>Parts Availability</strong><small>Ask us to confirm current stock</small></div>
+  <div>💬 <strong>Customer Support</strong><small>Enquiries and order assistance</small></div>
+</section>
+
+<section class="section" id="categories">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">FIND WHAT YOU NEED</p>
+      <h2>Shop Spare Parts</h2>
+    </div>
+  </div>
+  <div class="categories">
+    <button class="category-card" onclick="filterCategory('Screens')">📱<strong>Phone Screens</strong></button>
+    <button class="category-card" onclick="filterCategory('Charging')">🔌<strong>Charging Systems</strong></button>
+    <button class="category-card" onclick="filterCategory('Mouthpieces')">🎙️<strong>Mouthpieces</strong></button>
+    <button class="category-card" onclick="filterCategory('Speakers')">🔊<strong>Speakers & Earpieces</strong></button>
+    <button class="category-card" onclick="filterCategory('Batteries')">🔋<strong>Batteries</strong></button>
+    <button class="category-card" onclick="filterCategory('Flex Cables')">🧩<strong>Flex Cables</strong></button>
+    <button class="category-card" onclick="filterCategory('Accessories')">🎧<strong>Accessories</strong></button>
+    <button class="category-card" onclick="filterCategory('Tools')">🛠️<strong>Repair Tools</strong></button>
+    <button class="category-card" onclick="filterCategory('Other Parts')">⚙️<strong>Other Parts</strong></button>
+  </div>
+</section>
+
+<section class="section repair-section" id="repairs">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">NEED A TECHNICIAN?</p>
+      <h2>Phone Repair Services</h2>
+    </div>
+  </div>
+  <p class="repair-intro">Looking for a phone repair? Contact RAX ELECTRONICS to ask about available services, repair costs and parts compatibility.</p>
+  <div class="repair-grid">
+    <article class="repair-card"><span>📱</span><h3>Screen Replacement</h3><p>Enquire about replacement screens for your phone model.</p></article>
+    <article class="repair-card"><span>🔌</span><h3>Charging Problems</h3><p>Ask about charging port and charging system repairs.</p></article>
+    <article class="repair-card"><span>🔊</span><h3>Audio Problems</h3><p>Enquire about microphone, speaker and earpiece issues.</p></article>
+    <article class="repair-card"><span>🔋</span><h3>Battery Problems</h3><p>Ask about battery checks and replacement options.</p></article>
+  </div>
+  <p class="repair-note">Repair availability and final quotations must be confirmed before work begins.</p>
+</section>
+
+<section class="section products-section" id="products">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">RAX ELECTRONICS CATALOGUE</p>
+      <h2>Available Products</h2>
+    </div>
+    <span class="product-note">Prices in KSh</span>
+  </div>
+  <div class="search-area">
+    <input id="search" type="search" placeholder="Search parts or phone models..." oninput="renderProducts()">
+    <select id="category-filter" onchange="renderProducts()">
+      <option value="All">All Categories</option>
+      <option>Screens</option>
+      <option>Charging</option>
+      <option>Mouthpieces</option>
+      <option>Speakers</option>
+      <option>Batteries</option>
+      <option>Flex Cables</option>
+      <option>Accessories</option>
+      <option>Tools</option>
+      <option>Other Parts</option>
+    </select>
+  </div>
+  <div class="product-grid" id="product-grid"></div>
+</section>
+
+<section class="contact-section" id="contact">
+  <p class="eyebrow">WE'RE HERE TO HELP</p>
+  <h2>Looking for a specific phone part?</h2>
+  <p>Tell us your phone brand, model and the part you need. Confirm availability and price before ordering.</p>
+  <button class="primary-button" onclick="contactShop()">Contact RAX ELECTRONICS</button>
+</section>
+</main>
+
+<footer>
+  <a href="#home" class="logo">RAX<span> ELECTRONICS</span></a>
+  <p>Phone spare parts, accessories and repair services.</p>
+  <small>© <span id="year"></span> RAX ELECTRONICS. All rights reserved.</small>
+</footer>
+
+<div id="cart-panel" class="cart-panel hidden">
+  <div class="cart-header">
+    <h2>Your Shopping Cart</h2>
+    <button onclick="toggleCart()">✕</button>
+  </div>
+  <div id="cart-items"></div>
+  <div class="cart-total" id="cart-total">Total: KSh 0</div>
+  <button class="primary-button checkout-button" onclick="checkout()">Send Order Enquiry</button>
+  <p class="cart-note">Orders are subject to stock and price confirmation.</p>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

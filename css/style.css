@@ -1,0 +1,277 @@
+:root {
+  --bg: #07111f;
+  --panel: #101e30;
+  --blue: #1688ff;
+  --text: #f4f7fb;
+  --muted: #9aabc0;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
+a { text-decoration: none; color: inherit; }
+.header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 18px 6%; background: #091625;
+  position: sticky; top: 0; z-index: 10;
+  border-bottom: 1px solid #1a2b40; gap: 15px;
+}
+.logo { font-size: 21px; font-weight: 900; white-space: nowrap; }
+.logo span, h1 span { color: var(--blue); }
+nav { display: flex; gap: 22px; font-size: 14px; }
+nav a:hover { color: var(--blue); }
+button, .primary-button {
+  cursor: pointer; border: 0; border-radius: 8px;
+  padding: 12px 19px; font-weight: bold;
+}
+.cart-button, .primary-button {
+  background: var(--blue); color: white;
+}
+.hero {
+  padding: 90px 8%; min-height: 440px;
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 30px;
+  background: radial-gradient(ellipse at 80% 40%, #123c6b, transparent 50%);
+}
+.hero-content { max-width: 550px; }
+.eyebrow { color: var(--blue); font-size: 12px; font-weight: bold; letter-spacing: 2px; margin-bottom: 12px; }
+h1 { font-size: clamp(38px, 6vw, 65px); line-height: 1.12; margin-bottom: 20px; }
+.hero-content > p:not(.eyebrow) { color: var(--muted); margin-bottom: 28px; }
+.hero-visual { text-align: center; }
+.hero-circle {
+  width: 190px; height: 190px; border-radius: 50%;
+  background: linear-gradient(135deg, #1688ff, #061b38);
+  display: grid; place-items: center; font-size: 95px;
+  box-shadow: 0 0 65px #1688ff55;
+}
+.hero-caption { margin-top: 18px; letter-spacing: 3px; font-size: 12px; }
+.benefits {
+  display: flex; justify-content: space-around; gap: 20px;
+  padding: 25px 5%; background: var(--panel); flex-wrap: wrap;
+}
+.benefits div { display: grid; grid-template-columns: auto 1fr; column-gap: 10px; }
+.benefits small { grid-column: 2; color: var(--muted); }
+.section { padding: 65px 7%; }
+.section-heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
+h2 { font-size: 29px; }
+.categories { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.category-card {
+  background: var(--panel); border: 1px solid #243850; padding: 25px;
+  border-radius: 12px; text-align: center; font-size: 32px;
+  display: grid; gap: 8px; transition: .2s;
+}
+.category-card strong { font-size: 15px; }
+.category-card:hover { border-color: var(--blue); transform: translateY(-3px); }
+.products-section { background: #091625; }
+.product-note { color: var(--muted); }
+.search-area { display: flex; gap: 12px; margin-bottom: 25px; }
+.search-area input, .search-area select {
+  padding: 14px; background: var(--panel); color: white;
+  border: 1px solid #293c53; border-radius: 8px; min-width: 0;
+}
+.search-area input { flex: 1; }
+.product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.product-card {
+  background: var(--panel); border: 1px solid #20334a;
+  border-radius: 12px; overflow: hidden;
+}
+.product-image {
+  height: 150px; display: grid; place-items: center;
+  background: linear-gradient(135deg, #172e49, #0b1a2c);
+  font-size: 65px;
+}
+.product-info { padding: 17px; }
+.product-info p { color: var(--muted); font-size: 13px; margin: 5px 0; }
+.price { color: #58aaff; font-weight: bold; margin: 12px 0; }
+.add-button { width: 100%; background: #1688ff; color: white; }
+.contact-section { text-align: center; padding: 70px 20px; }
+.contact-section p:not(.eyebrow) { color: var(--muted); margin: 12px 0 25px; }
+footer { text-align: center; background: #050c15; padding: 35px; color: var(--muted); }
+footer p { margin: 8px 0; }
+footer small { font-size: 12px; }
+.cart-panel {
+  position: fixed; z-index: 30; top: 0; right: 0; height: 100%;
+  width: min(400px, 100%); background: #101e30; padding: 22px;
+  box-shadow: 0 0 0 100vw #0009; overflow-y: auto;
+}
+.hidden { display: none; }
+.cart-header { display: flex; justify-content: space-between; margin-bottom: 25px; }
+.cart-header button { background: #243850; color: white; }
+.cart-row { padding: 14px 0; border-bottom: 1px solid #293c53; }
+.cart-total { margin: 25px 0; font-size: 20px; font-weight: bold; }
+.checkout-button { width: 100%; }
+@media(max-width: 800px) {
+  nav { display: none; }
+  .product-grid { grid-template-columns: repeat(2, 1fr); }
+  .categories { grid-template-columns: repeat(2, 1fr); }
+  .hero { padding: 65px 7%; }
+  .hero-circle { width: 130px; height: 130px; font-size: 65px; }
+}
+@media(max-width: 430px) {
+  .hero-visual { display: none; }
+  .hero { min-height: 360px; }
+  .section { padding: 45px 5%; }
+  .product-grid { gap: 10px; }
+  .product-info { padding: 12px; }
+  .search-area { flex-wrap: wrap; }
+  .search-area input, .search-area select { width: 100%; }
+}
+
+/* RAX ELECTRONICS catalogue upgrade */
+.category-card {
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  cursor: pointer;
+  width: 100%;
+}
+.repair-section {
+  background: #0c1929;
+}
+.repair-intro, .repair-note, .cart-note {
+  color: var(--muted);
+}
+.repair-intro {
+  max-width: 700px;
+  margin-bottom: 24px;
+}
+.repair-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+.repair-card {
+  background: var(--panel);
+  border: 1px solid #243850;
+  border-radius: 12px;
+  padding: 22px;
+}
+.repair-card span {
+  font-size: 34px;
+}
+.repair-card h3 {
+  margin: 10px 0;
+}
+.repair-card p {
+  color: var(--muted);
+  font-size: 14px;
+}
+.repair-note, .cart-note {
+  margin-top: 18px;
+  font-size: 13px;
+}
+.empty-catalogue {
+  grid-column: 1 / -1;
+  padding: 45px 20px;
+  text-align: center;
+  border: 1px dashed #38516e;
+  border-radius: 12px;
+  background: var(--panel);
+}
+.empty-catalogue div {
+  font-size: 42px;
+  margin-bottom: 10px;
+}
+.empty-catalogue p {
+  color: var(--muted);
+  margin-top: 8px;
+}
+.product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.add-button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+@media(max-width: 800px) {
+  .repair-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media(max-width: 430px) {
+  .repair-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* RAX M-Pesa checkout box */
+.mpesa-box {
+  margin: 18px 0;
+  padding: 14px;
+  border: 1px solid #287a58;
+  border-radius: 12px;
+  background: #102b27;
+}
+.mpesa-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.mpesa-mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: #16a36a;
+  color: white;
+  font-weight: 800;
+  font-size: 20px;
+}
+.mpesa-heading h3 {
+  margin: 0;
+  color: #fff;
+  font-size: 16px;
+}
+.mpesa-heading p,
+.mpesa-status {
+  margin: 4px 0 0;
+  color: #b9d4ca;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.mpesa-box label {
+  display: block;
+  margin: 12px 0 6px;
+  color: #e8f5ef;
+  font-size: 13px;
+}
+.mpesa-box input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 43px;
+  padding: 10px 12px;
+  border: 1px solid #477767;
+  border-radius: 8px;
+  background: #071d19;
+  color: white;
+  font-size: 16px;
+}
+.mpesa-amount {
+  margin: 12px 0;
+  color: #e8f5ef;
+  font-size: 14px;
+}
+.mpesa-pay-button {
+  width: 100%;
+  padding: 12px;
+  border: 0;
+  border-radius: 8px;
+  background: #16a36a;
+  color: white;
+  font-weight: 700;
+  font-size: 14px;
+}
+.mpesa-pay-button:active {
+  transform: scale(.99);
+}
+.mpesa-status {
+  margin-top: 9px;
+}
