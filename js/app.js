@@ -93,7 +93,7 @@ async function loadCloudProducts() {
       image: p.image_url || (
         p.name === "Type-C Charging System"
           ? "assets/images/charging/type-c-charging-system.jpg"
-          : p.name === "Type-D Charging System"
+          : p.name === "Micro Charging System"
             ? "assets/images/charging/type-d-charging-system.jpg"
             : p.name === "Round Mouthpiece"
               ? "assets/images/mouthpieces/round-mouthpiece.jpg"
