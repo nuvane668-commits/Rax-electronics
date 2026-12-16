@@ -95,7 +95,9 @@ async function loadCloudProducts() {
           ? "assets/images/charging/type-c-charging-system.jpg"
           : p.name === "Type-D Charging System"
             ? "assets/images/charging/type-d-charging-system.jpg"
-            : ""
+            : p.name === "Round Mouthpiece"
+              ? "assets/images/mouthpieces/round-mouthpiece.jpg"
+              : ""
       ),
       brand: p.brand || "",
       model: p.model || ""
