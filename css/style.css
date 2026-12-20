@@ -275,3 +275,30 @@ footer small { font-size: 12px; }
 .mpesa-status {
   margin-top: 9px;
 }
+
+/* Developer credit */
+.developer-credit {
+  margin: 18px auto;
+  padding: 14px;
+  text-align: center;
+}
+
+.developer-credit p {
+  margin-bottom: 12px;
+}
+
+.developer-credit a {
+  display: inline-block;
+  background: #25D366;
+  color: #ffffff;
+  padding: 11px 18px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: 700;
+  transition: 0.2s ease;
+}
+
+.developer-credit a:hover {
+  background: #128C7E;
+  transform: translateY(-2px);
+}
