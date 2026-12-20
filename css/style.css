@@ -440,3 +440,35 @@ footer .developer-credit a {
   white-space: nowrap !important;
   border-radius: 6px !important;
 }
+
+/* RAX vertical compact category layout */
+.categories {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 9px !important;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.category-card {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 14px !important;
+  min-height: 58px;
+  padding: 10px 16px !important;
+  font-size: 23px !important;
+  text-align: left !important;
+  border-radius: 9px !important;
+}
+
+.category-card strong {
+  font-size: 15px !important;
+  text-align: left;
+}
+
+.category-card:hover {
+  border-color: var(--blue);
+  transform: translateX(3px);
+}
