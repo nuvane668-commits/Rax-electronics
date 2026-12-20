@@ -302,3 +302,48 @@ footer small { font-size: 12px; }
   background: #128C7E;
   transform: translateY(-2px);
 }
+
+/* Highly visible developer contact section */
+.developer-credit {
+  margin: 25px auto !important;
+  padding: 22px 15px !important;
+  max-width: 520px;
+  background: linear-gradient(135deg, #fff2a8, #ffd54f);
+  border: 3px solid #f5a623;
+  border-radius: 16px;
+  box-shadow: 0 5px 18px rgba(0,0,0,0.22);
+  text-align: center;
+}
+
+.developer-credit p {
+  color: #171717;
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.developer-credit strong {
+  color: #b45309;
+  font-size: 21px;
+}
+
+.developer-credit a {
+  display: block !important;
+  width: 100%;
+  box-sizing: border-box;
+  background: #16a34a !important;
+  color: #ffffff !important;
+  padding: 15px 12px !important;
+  border: 2px solid #08752f;
+  border-radius: 12px !important;
+  font-size: 16px;
+  font-weight: 800;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.developer-credit a:hover {
+  background: #08752f !important;
+  transform: scale(1.02);
+}
