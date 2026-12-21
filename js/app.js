@@ -119,6 +119,14 @@ function escapeHTML(value) {
   })[char]);
 }
 
+function searchAndShowProducts() {
+  renderProducts();
+  document.getElementById("products").scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+}
+
 function filterCategory(category) {
   document.getElementById("category-filter").value = category;
   renderProducts();

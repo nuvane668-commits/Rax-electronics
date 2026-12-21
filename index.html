@@ -6,7 +6,7 @@
   <meta name="description" content="RAX ELECTRONICS Kenya - phone spare parts, accessories and mobile phone repair services.">
   <meta name="theme-color" content="#07111f">
   <title>RAX ELECTRONICS | Phone Parts & Repairs Kenya</title>
-  <link rel="stylesheet" href="css/style.css?v=vertical20261220">
+  <link rel="stylesheet" href="css/style.css?v=search20261221">
 </head>
 <body>
 <header class="header">
@@ -43,25 +43,24 @@
   <div>💬 <strong>Customer Support</strong><small>Enquiries and order assistance</small></div>
 </section>
 
-<section class="section" id="categories">
-  <div class="section-heading">
-    <div>
-      <p class="eyebrow">FIND WHAT YOU NEED</p>
-      <h2>Shop Spare Parts</h2>
-    </div>
+
+<section class="section quick-find" id="quick-find">
+  <p class="eyebrow">FIND YOUR PHONE PART</p>
+  <h2>What are you looking for?</h2>
+  <div class="quick-search">
+    <input
+      id="search"
+      type="search"
+      placeholder="Search screens, batteries, charging systems..."
+      oninput="renderProducts()"
+      onkeydown="if(event.key === 'Enter') searchAndShowProducts()"
+      aria-label="Search products"
+    >
+    <button type="button" onclick="searchAndShowProducts()">Search</button>
   </div>
-  <div class="categories">
-    <button class="category-card" onclick="filterCategory('Screens')">📱<strong>Phone Screens</strong></button>
-    <button class="category-card" onclick="filterCategory('Charging')">🔌<strong>Charging Systems</strong></button>
-    <button class="category-card" onclick="filterCategory('Mouthpieces')">🎙️<strong>Mouthpieces</strong></button>
-    <button class="category-card" onclick="filterCategory('Speakers')">🔊<strong>Speakers & Earpieces</strong></button>
-    <button class="category-card" onclick="filterCategory('Batteries')">🔋<strong>Batteries</strong></button>
-    <button class="category-card" onclick="filterCategory('Flex Cables')">🧩<strong>Flex Cables</strong></button>
-    <button class="category-card" onclick="filterCategory('Accessories')">🎧<strong>Accessories</strong></button>
-    <button class="category-card" onclick="filterCategory('Tools')">🛠️<strong>Repair Tools</strong></button>
-    <button class="category-card" onclick="filterCategory('Other Parts')">⚙️<strong>Other Parts</strong></button>
-  </div>
+  <p class="search-hint">Search by product name, category or phone model.</p>
 </section>
+
 
 <section class="section repair-section" id="repairs">
   <div class="section-heading">
@@ -88,8 +87,7 @@
     </div>
     <span class="product-note">Prices in KSh</span>
   </div>
-  <div class="search-area">
-    <input id="search" type="search" placeholder="Search parts or phone models..." oninput="renderProducts()">
+  <div class="search-area" style="display:none">
     <select id="category-filter" onchange="renderProducts()">
       <option value="All">All Categories</option>
       <option>Screens</option>
