@@ -559,3 +559,18 @@ html body main section#categories .categories .category-card strong {
     padding: 0 14px;
   }
 }
+
+/* RAX ELECTRONICS brand logo */
+.logo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.logo img {
+  display: block;
+  width: 125px;
+  height: 55px;
+  object-fit: contain;
+  object-position: left center;
+}
